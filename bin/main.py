@@ -27,7 +27,7 @@ class Main:
         self.read = Read()
 
         self.tag = self.read.tag("music/")
-        self.render = Render(self.ctx, self.tag)
+        self.render = Render(self.ctx, self.tag, self.win)
 
         width, height = glfw.get_framebuffer_size(self.win)
         self.ctx.viewport = (0, 0, width, height)
@@ -38,6 +38,9 @@ class Main:
 
         if not self.win:
             print("Error assinging window to the system enviorment, check your display env var.")
+
+        self.ctx.enable(moderngl.BLEND)
+        self.ctx.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA
 
     def run(self):
         while not glfw.window_should_close(self.win):

@@ -41,6 +41,28 @@ class Load:
         # Bind Texture args
         self.textures[name] = tex
 
+    def texture_from_bytes(self, name, image_bytes):
+        with Image.open(BytesIO(image_bytes)) as img:
+            img = img.convert("RGBA")
+            texture = self.ctx.texture(img.size, 4, img.tobytes())
+    
+        texture.filter = (moderngl.LINEAR, moderngl.LINEAR)
+        self.textures[name] = texture
+        return texture
+
+    
+    def cover_colors(self, image_bytes):
+        with Image.open(BytesIO(image_bytes)) as image:
+            small = image.convert("RGB").resize((64, 64))
+            palette_image = small.quantize(colors=2).convert("RGB")
+            colors = palette_image.getcolors(64 * 64)
+    
+        if not colors:
+            return []
+    
+        colors.sort(reverse=True)
+        return [rgb for _, rgb in colors]
+
 class Read:
     def cover(self, tag): # Tag defines tinytag meta-tag
         cover_bytes = tag.get("cover")
