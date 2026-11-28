@@ -6,6 +6,7 @@ import moderngl
 
 # Local Modules
 from bin.pipeline.render import Render # relitive from root
+from bin.state import State
 from utils.input import Input
 from utils.tools import Read, Load
 
@@ -26,6 +27,8 @@ class Main:
         self.input = Input()
         self.read = Read()
 
+        self.state_cont = State() # State controller
+
         self.tag = self.read.tag("music/")
         self.render = Render(self.ctx, self.tag, self.win)
 
@@ -34,7 +37,7 @@ class Main:
 
         self.ctx.enable(moderngl.BLEND) # Enable OpenGL Context
 
-        self.state = "boot" # Controlls visulizer and music slections screen, runs the whole program, WILL MIGRATE LATER
+        self.state =  self.state_cont.get_state() # returns the boot state
 
         if not self.win:
             print("Error assinging window to the system enviorment, check your display env var.")
@@ -43,12 +46,18 @@ class Main:
         self.ctx.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA
 
     def run(self):
+
+        last_time = glfw.get_time()
+        
         while not glfw.window_should_close(self.win):
+            now = glfw.get_time()
+            dt = now - last_time # Delta time
+            last_time = now
+            
             self.ctx.clear(0.0, 0.0, 0.0)
 
             self.input.check(self.win)
-            self.state = self.input.check_state(self.win, self.state) # Update state every frame, do this through input (WILL CHANGE LATER!)
-            self.render.render(self.state)
+            self.render.render(dt)
 
             glfw.swap_buffers(self.win)
             glfw.poll_events()

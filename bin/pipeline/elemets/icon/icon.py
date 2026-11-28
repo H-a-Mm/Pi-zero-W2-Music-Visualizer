@@ -2,11 +2,12 @@
 
 # External Libs
 import numpy as np
-from utils.tools import Load
 import moderngl
 import glfw
 
 # Local Modules
+from utils.tools import Load
+
 
 class Icon:
     def __init__(self, ctx, songs, window):
@@ -23,17 +24,18 @@ class Icon:
 
         half_y = 0.75
         aspect = self.window_size[1] / self.window_size[0]
-        half_x = half_y * aspect
         
         shadow_pad = half_y * 0.30
         shadow_half_y = half_y + shadow_pad
         shadow_half_x = shadow_half_y * aspect
         
+        center_x = -0.5
+        
         vertices = np.array([
-             shadow_half_x, -shadow_half_y, 0.0, 1.0,
-            -shadow_half_x, -shadow_half_y, 1.0, 1.0,
-             shadow_half_x,  shadow_half_y, 0.0, 0.0,
-            -shadow_half_x,  shadow_half_y, 1.0, 0.0,
+             center_x + shadow_half_x, -shadow_half_y, 0.0, 1.0,
+             center_x - shadow_half_x, -shadow_half_y, 1.0, 1.0,
+             center_x + shadow_half_x,  shadow_half_y, 0.0, 0.0,
+             center_x - shadow_half_x,  shadow_half_y, 1.0, 0.0,
         ], dtype="f4")
 
         self.vbo = ctx.buffer(vertices.tobytes())

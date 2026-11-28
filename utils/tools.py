@@ -41,6 +41,9 @@ class Load:
         # Bind Texture args
         self.textures[name] = tex
 
+        self.textures[name] = tex
+        return tex
+
     def texture_from_bytes(self, name, image_bytes):
         with Image.open(BytesIO(image_bytes)) as img:
             img = img.convert("RGBA")
