@@ -55,24 +55,27 @@ class Boot_Logo:
             return
     
         self.elapsed += dt
-    
+
+        wait = 1.0
         fade_in = 0.75
         hold = 3.0
         fade_out = 0.75
-        total_time = fade_in + hold + fade_out
-    
-        if self.elapsed < fade_in:
-            self.alpha = self.elapsed / fade_in
-        elif self.elapsed < fade_in + hold:
+        total_time = wait + fade_in + hold + fade_out
+        
+        if self.elapsed < wait:
+            self.alpha = 0.0
+        elif self.elapsed < wait + fade_in:
+            self.alpha = (self.elapsed - wait) / fade_in
+        elif self.elapsed < wait + fade_in + hold:
             self.alpha = 1.0
         elif self.elapsed < total_time:
-            self.alpha = 1.0 - (self.elapsed - fade_in - hold) / fade_out
+            self.alpha = 1.0 - (self.elapsed - wait - fade_in - hold) / fade_out
         else:
             self.alpha = 0.0
             self.finished = True
             self.release()
             return
-    
+            
         self.program["uAlpha"].value = max(0.0, min(1.0, self.alpha))
         self.texture.use(location=1)
         self.vao.render(moderngl.TRIANGLE_STRIP)

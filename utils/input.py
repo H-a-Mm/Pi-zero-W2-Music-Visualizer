@@ -7,6 +7,8 @@ import glfw
 
 
 class Input:
-    def check(self, win):
-        if glfw.get_key(win, glfw.KEY_ESCAPE):
-            glfw.terminate()
+    def check(self, win, key):
+        if glfw.get_key(win, key):
+            return True
+        else: 
+            return False

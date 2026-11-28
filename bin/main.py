@@ -56,7 +56,7 @@ class Main:
             
             self.ctx.clear(0.0, 0.0, 0.0)
 
-            self.input.check(self.win)
+            if self.input.check(self.win, glfw.KEY_ESCAPE): glfw.terminate()
             self.render.render(dt)
 
             glfw.swap_buffers(self.win)
